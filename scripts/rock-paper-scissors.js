@@ -149,8 +149,8 @@ initialize();
 updateScoreElement();
 
 function rules() {
-  document.getElementById('rules').hidden = false;
   document.getElementById('game').hidden = true;
+  document.getElementById('rules').hidden = false;
 }
 
 function game() {
