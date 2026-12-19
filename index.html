@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html>
   <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rock Paper Scissors</title>
-  <link rel="stylesheet" href="styles/rock-paper-scissors.css">
+  <link rel="stylesheet" href="styles/rock-paper-scissors.css?v=4.0.2">
   </head>
   <body>
     <noscript>
@@ -12,12 +14,13 @@
     If the problem persists, try a current version of a modern browser such as
     <a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Google Chrome</a>.
     If the problem persists after updating to the newest version, please visit
-    <a href="https://github.com/bamslam1/rps/issues">https://github.com/bamslam1/rps/issues</a> to report a bug.
+    <a href="https://github.com/bamslam1/rps/issues">https://github.com/bamslam1/rps/issues</a> to report a bug. Release notes are available at <a href="https://github.com/bamslam1/rps/releases">https://github.com/bamslam1/rps/releases</a>
   </p>
+  <input type="radio" name="theme" id="force-dark" class="theme-trigger">
+  <input type="radio" name="theme" id="force-light" class="theme-trigger">
+  <label for="force-dark" class="theme-btn btn-dark" tabindex="0">🌙 Dark Mode</label>
+  <label for="force-light" class="theme-btn btn-light" tabindex="0">☀️ Light Mode</label>
   <style>
-    .page-content {
-      display: none;
-    }
     .js-off {
       position: fixed;
       top: 50%;
@@ -26,34 +29,99 @@
       text-align: center;
       font: bold 20px sans-serif;
       z-index: 99999;
-      display: fixed !important;
+      width: 90%;
+      box-sizing: border-box;
+      overflow-wrap: anywhere;
     }
+    .js-off a { color: #3b8cff; }
     .page-content {
       display: none !important;
     }
   </style>
     </noscript>
-    <p class="ver">v3.0.2</p>
-    <input type="radio" name="theme-group" id="force-dark" class="theme-trigger">
-    <input type="radio" name="theme-group" id="force-light" class="theme-trigger">
+    <p class="ver">v4.0.2</p>
 
-    <label for="force-dark" class="custom-button btn-dark theme-btn">Switch to Dark Mode</label>
-    <label for="force-light" class="custom-button btn-light theme-btn">Switch to Light Mode</label>
     <div class="page-content">
+      <button class="select-temp">Change Theme</button>
+      <select class="select" hidden>
+        <option id="originalThemeOption" value="" selected disabled style="cursor: not-allowed;">Change Theme</option>
+        <option for="force-dark" data-valid value="black" style="background-color: black; color: white;">Black</option>
+        <option data-valid value="white" style="background-color: white;">White</option>
+        <option data-valid value="red" style="background-color: red;">Red</option>
+        <option data-valid value="orange" style="background-color: orange;">Orange</option>
+        <option data-valid value="yellow" style="background-color: yellow;">Yellow</option>
+        <option data-valid value="green" style="background-color: green;">Green</option>
+        <option data-valid value="limegreen" style="background-color: limegreen;">Light Green</option>
+        <option data-valid value="blue" style="background-color: blue; color: white;">Blue</option>
+        <option data-valid value="purple" style="background-color: purple; color: white;">Purple</option>
+        
+        <option id="customThemeOption" style="background-color: dimgrey;" onclick="customTheme();">Custom</option>
+      </select>
+
+      <div id="customThemeRow" hidden>
+      <input
+        type="number"
+        inputmode="numeric"
+        pattern="\d*"
+        id="customThemeRgb1"
+        onkeydown="
+        if(event.key === 'Enter') {
+          if(this.value === '') this.value = 0;
+          document.getElementById('customThemeRgb2').focus();}"
+        class="customTheme"
+        placeholder="RED">
+
+        <input
+          type="number"
+          inputmode="numeric"
+          pattern="\d*"
+          id="customThemeRgb2"
+          onkeydown="
+          if(event.key === 'Enter') {
+            if(this.value === '') this.value = 0;
+            document.getElementById('customThemeRgb3').focus();
+          } else if (event.key === 'Backspace' && document.getElementById('customThemeRgb2').value === '') {
+            document.getElementById('customThemeRgb1').focus();
+          }"
+          class="customTheme"
+          placeholder="GREEN">
+
+        <input
+          type="number"
+          inputmode="numeric"
+          pattern="\d*"
+          maxlength="3"
+          id="customThemeRgb3"
+          onkeydown="if(event.key === 'Enter') {
+            if(this.value === '') this.value = 0;
+            setCustomTheme();
+          } else if (event.key === 'Backspace' && document.getElementById('customThemeRgb3').value === '') {
+            document.getElementById('customThemeRgb2').focus();
+          }"
+          class="customTheme"
+          placeholder="BLUE">
+      </div>
+
+      <a href="https://bamslam1.github.io/my-projects"><button class="btn" style="margin-bottom: 20px;" href="https://bamslam1.github.io/my-projects" id="bckOtherProjectsBtn" hidden>Back</button></a>
     <div id="game">
       <p class="title">Rock Paper Scissors</p>
+
       <button class="btn" style="display: block; margin-bottom: 20px;" onclick="rules();">How to play</button>
-      <button onclick="
-      playGame('rock');
-      " class="move-button" id="rock"><img src="images/rock-emoji.png" alt="Rock" class="move-icon"></button>
+      <a href="https://bamslam1.github.io/my-projects"><button class="btn" style="margin-bottom: 20px;" id="otherProjectsBtn">Other Projects</button></a>
+      
+      <div class="moves-row">
+        <button onclick="
+        playGame('rock');
+        " class="move-button" id="rock"><img src="images/rock-emoji.png" alt="Rock" class="move-icon"></button>
 
-      <button onclick="
-          playGame('paper');
-      " class="move-button" id="paper"><img src="images/paper-emoji.png" alt="Paper" class="move-icon"></button>
+        <button onclick="
+            playGame('paper');
+        " class="move-button" id="paper"><img src="images/paper-emoji.png" alt="Paper" class="move-icon"></button>
 
-      <button onclick="
-        playGame('scissors');
-      " class="move-button" id="scissors"><img src="images/scissors-emoji.png" alt="Scissors" class="move-icon"></button>
+        <button onclick="
+          playGame('scissors');
+        " class="move-button" id="scissors"><img src="images/scissors-emoji.png" alt="Scissors" class="move-icon"></button>
+      </div>
 
       <p class="js-result result"></p>
       <p class="js-moves"></p>
@@ -66,6 +134,7 @@
         localStorage.removeItem('score')
         updateScoreElement();
       " class="reset-score-button">Reset Score</button>
+      <div id="fillerBottom"></div>
     </div>
     <div id="rules" hidden>
       <button class="btn" onclick="game();">Back to game</button>
@@ -83,10 +152,11 @@
       </p>
       <br>
       <p>
-        Fun Fact: Rock paper scissors is one of the oldest games in the world. Dating back to variations of the game at 200 BC.
+        Fun Fact: Rock paper scissors is one of the oldest games in the world. With variations of the game dating as far back as 200 BC.
       </p>
+      <br><br><br>
     </div>
-<!--This comment is for github pages to update-->
-    <script src="scripts/rock-paper-scissors.js"></script>
+
+    <script src="scripts/rock-paper-scissors.js?v=4.0.2"></script>
   </body>
 </html>
