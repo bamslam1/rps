@@ -40,35 +40,35 @@ function initialize() {
 
 initialize();
 
-  let playerMove
+let playerMove;
 
-  let result = '';
+let result = '';
 
-  let computerMove = '';
+let computerMove = '';
 
-  let randomNumber
+let randomNumber;
 
-  let score = JSON.parse(localStorage.getItem('score')) || {
+let score = JSON.parse(localStorage.getItem('score')) || {
+  wins: 0,
+  losses: 0,
+  ties: 0
+};
+
+/*
+if (!score) {
+  score = {
     wins: 0,
     losses: 0,
     ties: 0
-  }
+  };
+}
+*/
 
-  /*
-  if (!score) {
-    score = {
-      wins: 0,
-      losses: 0,
-      ties: 0
-    };
-  }
-  */
-  
-  function playGame(playerMove) {
-      pickComputerMove();
+function playGame(playerMove) {
+  pickComputerMove();
 
   document.querySelectorAll('.move-button').forEach(button => {
-  button.classList.remove('win', 'lose', 'tie');
+    button.classList.remove('win', 'lose', 'tie');
   });
   if (playerMove === 'scissors') {
     if (computerMove === 'rock') {
@@ -126,11 +126,11 @@ initialize();
   <img src="images/${playerMove}-emoji.png" alt="Player Move Hand Emoji" class="move-icon">
   <img src="images/${computerMove}-emoji.png" alt="Computer Move Hand Emoji" class="move-icon">
   Computer`;
+}
 
-  }
-  // ***
-  function pickComputerMove() {
-    randomNumber = Math.random();
+// ***
+function pickComputerMove() {
+  randomNumber = Math.random();
 
   if (randomNumber >= 0 && randomNumber < 1 / 3) {
     computerMove = 'rock';
@@ -141,9 +141,9 @@ initialize();
   }
 }
 
-  function updateScoreElement() {
+function updateScoreElement() {
   document.querySelector('.js-score')
-  .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties} <br> <br> Rounds Played: ${score.wins + score.ties + score.losses}`;
+    .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties} <br> <br> Rounds Played: ${score.wins + score.ties + score.losses}`;
 }
 
 updateScoreElement();
@@ -212,8 +212,8 @@ function customTheme() {
 
     document.removeEventListener('mousedown', closeOnOutsideClick);
     document.getElementById('customThemeRow').hidden = true;
-      prevSelected.selected = true;
-    }
+    prevSelected.selected = true;
+  }
 
   document.addEventListener('mousedown', closeOnOutsideClick);
 }
@@ -254,14 +254,20 @@ addEventListener('click', e => {
 });
 
 document.querySelectorAll('input[type="number"]').forEach(input => {
-    input.addEventListener('input', () => {
-      input.value = input.value.replace(/\D/g, '');
-      
-      if (Number(input.value) > 255) {
-        input.value = 255;
-      }
-    });
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '');
+    
+    if (Number(input.value) > 255) {
+      input.value = 255;
+    }
   });
+});
 
 document.querySelector('.select').hidden = false;
 document.querySelector('.select-temp').hidden = true;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
