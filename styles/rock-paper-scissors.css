@@ -70,7 +70,6 @@ button, label {
   user-select: none;
 }
 
-
 #customThemeRow {
   position: fixed;
   top: 50%;
@@ -180,6 +179,35 @@ input[type="text"]:focus, input[type="number"]:focus {
 
 @starting-style {
   .select:open::picker(select) {
+    opacity: 0;
+  }
+}
+
+div {
+  opacity: 1;
+  transition: opacity 0.25s ease, display 0.25s ease allow-discrete;
+}
+
+div[hidden] {
+  opacity: 0;
+  display: none;
+  pointer-events: none;
+}
+
+#game, #rules {
+  position: relative;
+}
+
+#game[hidden], #rules[hidden] {
+  position: fixed;
+  top: 0;
+  left: 8px;
+  right: 8px;
+  margin-top: 12px;
+}
+
+@starting-style {
+  div:not([hidden]) {
     opacity: 0;
   }
 }
@@ -319,6 +347,11 @@ img {
 @media (max-width: 600px) {
   body { padding: 0 12px; }
 
+  #game[hidden], #rules[hidden] {
+    left: 12px;
+    right: 12px;
+  }
+
   button, .btn, .theme-btn, .reset-score-button {
     padding: 10px 16px; margin: 4px 0;
   }
@@ -335,7 +368,7 @@ img {
   }
 
   .select, .select-temp {
-  width: 6rem;
-  height: 3.5rem;
+    width: 6rem;
+    height: 3.5rem;
   }
 }
