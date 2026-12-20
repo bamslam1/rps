@@ -39,7 +39,7 @@
     }
   </style>
     </noscript>
-    <p class="ver">v4.0.2</p>
+    <p class="ver">v4.0.3</p>
 
     <div class="page-content">
       <button class="select-temp">Change Theme</button>
@@ -102,59 +102,60 @@
           placeholder="BLUE">
       </div>
 
-      <a href="https://bamslam1.github.io/my-projects"><button class="btn" style="margin-bottom: 20px;" href="https://bamslam1.github.io/my-projects" id="bckOtherProjectsBtn" hidden>Back</button></a>
-    <div id="game">
-      <p class="title">Rock Paper Scissors</p>
+      <a href="https://bamslam1.github.io/my-projects"><button class="btn" style="margin-bottom: 20px;" id="bckOtherProjectsBtn" hidden>Back</button></a>
+      <div id="game">
+        <p class="title">Rock Paper Scissors</p>
 
-      <button class="btn" style="display: block; margin-bottom: 20px;" onclick="rules();">How to play</button>
-      <a href="https://bamslam1.github.io/my-projects"><button class="btn" style="margin-bottom: 20px;" id="otherProjectsBtn">Other Projects</button></a>
-      
-      <div class="moves-row">
-        <button onclick="
-        playGame('rock');
-        " class="move-button" id="rock"><img src="images/rock-emoji.png" alt="Rock" class="move-icon"></button>
+        <button class="btn" style="display: block; margin-bottom: 20px;" onclick="rules();">How to play</button>
+        <a href="https://bamslam1.github.io/my-projects"><button class="btn" style="margin-bottom: 20px;" id="otherProjectsBtn">Other Projects</button></a>
+        
+        <div class="moves-row">
+          <button onclick="
+          playGame('rock');
+          " class="move-button" id="rock"><img src="images/rock-emoji.png" alt="Rock" class="move-icon"></button>
+
+          <button onclick="
+              playGame('paper');
+          " class="move-button" id="paper"><img src="images/paper-emoji.png" alt="Paper" class="move-icon"></button>
+
+          <button onclick="
+            playGame('scissors');
+          " class="move-button" id="scissors"><img src="images/scissors-emoji.png" alt="Scissors" class="move-icon"></button>
+        </div>
+
+        <p class="js-result result"></p>
+        <p class="js-moves"></p>
+        <p class="js-score score"></p>
 
         <button onclick="
-            playGame('paper');
-        " class="move-button" id="paper"><img src="images/paper-emoji.png" alt="Paper" class="move-icon"></button>
-
-        <button onclick="
-          playGame('scissors');
-        " class="move-button" id="scissors"><img src="images/scissors-emoji.png" alt="Scissors" class="move-icon"></button>
+          score.wins = 0;
+          score.losses = 0;
+          score.ties = 0;
+          localStorage.removeItem('score')
+          updateScoreElement();
+        " class="reset-score-button">Reset Score</button>
+        <div id="fillerBottom"></div>
       </div>
-
-      <p class="js-result result"></p>
-      <p class="js-moves"></p>
-      <p class="js-score score"></p>
-
-      <button onclick="
-        score.wins = 0;
-        score.losses = 0;
-        score.ties = 0;
-        localStorage.removeItem('score')
-        updateScoreElement();
-      " class="reset-score-button">Reset Score</button>
-      <div id="fillerBottom"></div>
-    </div>
-    <div id="rules" hidden>
-      <button class="btn" onclick="game();">Back to game</button>
-      <h1>
-        Rules
-      </h1>
-      <p>
-        Rock beats scissors.
+      <div id="rules" hidden>
+        <button class="btn" onclick="game();">Back to game</button>
+        <h1>
+          Rules
+        </h1>
+        <p>
+          Rock beats scissors.
+          <br>
+          <br>
+          Paper beats rock.
+          <br>
+          <br>
+          Scissors beats paper.
+        </p>
         <br>
-        <br>
-        Paper beats rock.
-        <br>
-        <br>
-        Scissors beats paper.
-      </p>
-      <br>
-      <p>
-        Fun Fact: Rock paper scissors is one of the oldest games in the world. With variations of the game dating as far back as 200 BC.
-      </p>
-      <br><br><br>
+        <p>
+          Fun Fact: Rock paper scissors is one of the oldest games in the world. With variations of the game dating as far back as 200 BC.
+        </p>
+        <br><br><br>
+      </div>
     </div>
 
     <script src="scripts/rock-paper-scissors.js?v=4.0.2"></script>
